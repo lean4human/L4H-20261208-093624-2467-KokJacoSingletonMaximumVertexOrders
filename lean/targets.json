@@ -24,6 +24,30 @@
           "value": "该公式精确刻画何时图内恰有一个顶点达到最大度，并把递归图构造产生的阶集合与上 Wythoff 数列的移位联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial endpoint values are R₁=2 and R₂=3. The first shifted term is 3, and J_3 has only v₂ at maximum degree. The singleton maximum set of J_1 is outside the domain.",
+        "correspondence": {
+          "conclusion": "The singleton condition is equivalent to membership in the shifted range, and every positive index has its corresponding realizing graph.",
+          "correspondence": "Both languages and the frozen Lean file use the same graph, vertex counts, bounds and shifts. The free index t and A001950 resolve the printed w(1). The graph order supplies the numerical parameter defined in Section 1, with |X|=1 selecting the p. 6 family.",
+          "definitions": "The endpoint recursion reproduces the initial path and consecutive forward-edge construction in Section 2. The maximum set filters the finite graph by ordinary degree. A001950 uses floor(kφ²) from k=1.",
+          "hypotheses": "The finite undirected graph has order n≥3. The shifted sequence is indexed by t≥1.",
+          "reviewer": "site-review-eSPmTzD3oJh57vJbyMrvHzzbbeSric1tpLg2DSuzmLY",
+          "scope": "The target concerns Conjecture 2.5(a) and the associated realization of its order sequence. The other two maximum-set sizes and the cross-order multiplicity question in Conjecture 2.4 are separate statements.",
+          "source_statement": "Conjecture 2.5(a) in arXiv:2507.16500v1, §2.2, printed p. 5 classifies the orders n≥3 with |X|=1. The p. 6 sentence gives the accompanying p-graphical consequence."
+        },
+        "dependencies": "Kok’s Section 1 definition and Section 2 construction, Table 1 and Conjecture 2.5(a), plus OEIS A001950. The registered target imports Mathlib. The independently checked solution also imports the fixed TrureTuring JacoMaximumSet module.",
+        "domains": "Finite simple undirected linear Jaco graphs on labels 1 through n, orders n≥3 and indices t≥1. The floor takes a real argument and outputs an integer.",
+        "evidence": {
+          "audit_sha256": "65f293ff8cd14a17604b872d1f1f205fb821fa7e13968ec6385f2bf96a31a018",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8e0a64c37088441fb73ee567c3a0f1386e980b35f6b3699895916e254ec34d7"
+        },
+        "nonvacuity": "The family realizes 3, 5, 8, 11 and 13 at the first five positive indices. At n=4 the maximum-degree set has two vertices.",
+        "preparer": "site-publication-1847c78da95ce23347080319d20563e6ecdd63d8",
+        "reviewer": "site-review-eSPmTzD3oJh57vJbyMrvHzzbbeSric1tpLg2DSuzmLY",
+        "source_sha256": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35",
+        "target_digest": "3ea4fee545cc1ab7cf742f0d34a73ba0a262104910d3c9dc2e519e1b1bf5ea4b"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "1847c78da95ce23347080319d20563e6ecdd63d8",
         "sha256": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ea4fee545cc1ab7cf742f0d34a73ba0a262104910d3c9dc2e519e1b1bf5ea4b"
     }
   }
