@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-093624-2467-KokJacoSingletonMaximumVertexOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X_n$ be the set of maximum-degree vertices of the finite linear Jaco graph $J_n(x)$. Put $\\phi=(1+\\sqrt{5})/2$ and let $w(k)=\\lfloor k\\phi^2\\rfloor$ for integers $k\\ge 1$ be the upper Wythoff sequence A001950. For every integer $n\\ge 3$, the following equivalence holds.\n\n$$\n|X_n|=1 \\quad\\Longleftrightarrow\\quad \\exists\\,t\\in\\mathbb{Z}_{\\ge 1},\\quad\nn=w(t+1)-2=\\left\\lfloor(t+1)\\phi^2\\right\\rfloor-2.\n$$\n\nThe corresponding $p$-graphical realization takes $J_{n(t)}(x)$ for each integer $t\\ge 1$, with $n(t)=w(t+1)-2$, $n(t)\\ge 3$, and $|X_{n(t)}|=1$.",
+          "title": "Kok's Conjecture 2.5(a) on linear Jaco graphs with one maximum-degree vertex",
+          "value": "The formula identifies precisely the graph orders at which one vertex attains the maximum degree. The shift links this property of the recursive graph construction to the upper Wythoff sequence."
+        },
+        "zh": {
+          "statement": "设 $X_n$ 为有限线性 Jaco 图 $J_n(x)$ 的最大度顶点集。令 $\\phi=(1+\\sqrt{5})/2$，令 $w(k)=\\lfloor k\\phi^2\\rfloor$（整数 $k\\ge 1$）为 OEIS A001950 上 Wythoff 数列。对每个整数 $n\\ge 3$，有以下等价式。\n\n$$\n|X_n|=1 \\quad\\Longleftrightarrow\\quad \\exists\\,t\\in\\mathbb{Z}_{\\ge 1},\\quad\nn=w(t+1)-2=\\left\\lfloor(t+1)\\phi^2\\right\\rfloor-2.\n$$\n\n相应的 $p$-图形实现对每个整数 $t\\ge 1$ 取图 $J_{n(t)}(x)$，其中 $n(t)=w(t+1)-2$、$n(t)\\ge 3$ 且 $|X_{n(t)}|=1$。",
+          "title": "Kok 猜想 2.5(a) 中恰有一个最大度顶点的线性 Jaco 图",
+          "value": "该公式精确刻画何时图内恰有一个顶点达到最大度，并把递归图构造产生的阶集合与上 Wythoff 数列的移位联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok"
+        ],
+        "locator": "arXiv:2507.16500v1, Conjecture 2.5(a), §2.2, printed p. 5, with the p-graphical clause on p. 6. Construction and Table 1, pp. 2–4.",
+        "path": "README.md",
+        "prior_credit": "Johan Kok posed Conjecture 2.5(a) in 2025. TrureTuring formalized the all-order singleton criterion in JacoMaximumSet.result. The adaptation identifies its order range with A001950(t+1) minus two. Raso and Kok’s later Theorem 4.2 identifies the orders for the separate maximum-degree-value multiplicity criterion.",
+        "revision": "1847c78da95ce23347080319d20563e6ecdd63d8",
+        "sha256": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35"
+      },
+      "state": "preparing",
+      "target_digest": "3ea4fee545cc1ab7cf742f0d34a73ba0a262104910d3c9dc2e519e1b1bf5ea4b"
+    }
+  }
 }
