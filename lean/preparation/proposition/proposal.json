@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "d_i=\\#\\{j:1\\le j<i,\\ i\\le R_j\\},\\qquad R_i=2i-d_i.",
+      "id": "forward-endpoints",
+      "lean_fragment": "let indegree := ((Finset.range (n + 1)).filter fun i =>\n      1 ≤ i ∧ n + 1 ≤ table[i]!).card\n    table.push (2 * (n + 1) - indegree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le i<j\\le n$, the edge $v_iv_j$ exists exactly when $j\\le R_i$.",
+      "id": "finite-undirected-graph",
+      "lean_fragment": "(v.val < w.val ∧ w.val ≤ kokRightEndpoint v.val) ∨\n    (w.val < v.val ∧ v.val ≤ kokRightEndpoint w.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X_n=\\{v_i:\\deg_{J_n(x)}(v_i)=\\Delta(J_n(x))\\}",
+      "id": "maximum-degree-set",
+      "lean_fragment": "(kokJaco n).degree v = (kokJaco n).maxDegree).map (Function.Embedding.subtype _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|X_n|=1 \\quad\\Longleftrightarrow\\quad \\exists\\,t\\in\\mathbb{Z}_{\\ge 1},\\quad\nn=w(t+1)-2=\\left\\lfloor(t+1)\\phi^2\\right\\rfloor-2.",
+      "id": "singleton-order-classification",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n    ((kokMaximumVertices n).card = 1 ↔\n      ∃ t : ℕ, 1 ≤ t ∧ (n : ℤ) = kokShiftedUpperWythoff t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The corresponding $p$-graphical realization takes $J_{n(t)}(x)$ for each integer $t\\ge 1$, with $n(t)=w(t+1)-2$, $n(t)\\ge 3$, and $|X_{n(t)}|=1$.",
+      "id": "indexed-order-realization",
+      "lean_fragment": "∃ order : ℕ → ℕ, ∀ t : ℕ, 1 ≤ t →\n    3 ≤ order t ∧ (order t : ℤ) = kokShiftedUpperWythoff t ∧\n      (kokMaximumVertices (order t)).card = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1847c78da95ce23347080319d20563e6ecdd63d8",
+  "reading": {
+    "en": {
+      "contribution": "The target classifies every order n≥3 by the shifted upper Wythoff sequence and asserts a realizing graph for each positive index. The p-graphical realization uses the graph order on the singleton family, following the numerical definition in Section 1.",
+      "credit": "Johan Kok posed Conjecture 2.5(a) in arXiv:2507.16500v1 in 2025. TrureTuring formalized the singleton criterion in JacoMaximumSet.result. The adaptation converts the criterion into the shifted Wythoff range. Raso and Kok’s Theorem 4.2 concerns the multiplicity of a maximum-degree value across orders.",
+      "motivation": "The recursive graph construction leads to a precise order sequence for singleton maximum-degree vertex sets.",
+      "statement": "Let $X_n$ be the set of maximum-degree vertices of the finite linear Jaco graph $J_n(x)$. Put $\\phi=(1+\\sqrt{5})/2$ and let $w(k)=\\lfloor k\\phi^2\\rfloor$ for integers $k\\ge 1$ be the upper Wythoff sequence A001950. For every integer $n\\ge 3$, the following equivalence holds.\n\n$$\n|X_n|=1 \\quad\\Longleftrightarrow\\quad \\exists\\,t\\in\\mathbb{Z}_{\\ge 1},\\quad\nn=w(t+1)-2=\\left\\lfloor(t+1)\\phi^2\\right\\rfloor-2.\n$$\n\nThe corresponding $p$-graphical realization takes $J_{n(t)}(x)$ for each integer $t\\ge 1$, with $n(t)=w(t+1)-2$, $n(t)\\ge 3$, and $|X_{n(t)}|=1$.",
+      "title": "Kok's Conjecture 2.5(a) on linear Jaco graphs with one maximum-degree vertex"
+    },
+    "zh": {
+      "contribution": "冻结命题对全部 n≥3 的阶给出上 Wythoff 数列移位的充要条件，并逐项实现每个正指标。按原文第 1 节的数值定义，p-图形实现以阶为参数，并在最大度顶点集为单点的子族中取图。",
+      "credit": "Johan Kok 于 2025 年在 arXiv:2507.16500v1 提出猜想 2.5(a)。TrureTuring 的 JacoMaximumSet.result 给出形式化单点判据，适配证明将它化为移位 Wythoff 数列的值域。Raso 与 Kok 的定理 4.2 处理最大度值在不同阶中的出现次数。",
+      "motivation": "线性 Jaco 图的递推构造产生一条精确的阶数列，刻画图内恰有一个顶点达到最大度的情形。",
+      "statement": "设 $X_n$ 为有限线性 Jaco 图 $J_n(x)$ 的最大度顶点集。令 $\\phi=(1+\\sqrt{5})/2$，令 $w(k)=\\lfloor k\\phi^2\\rfloor$（整数 $k\\ge 1$）为 OEIS A001950 上 Wythoff 数列。对每个整数 $n\\ge 3$，有以下等价式。\n\n$$\n|X_n|=1 \\quad\\Longleftrightarrow\\quad \\exists\\,t\\in\\mathbb{Z}_{\\ge 1},\\quad\nn=w(t+1)-2=\\left\\lfloor(t+1)\\phi^2\\right\\rfloor-2.\n$$\n\n相应的 $p$-图形实现对每个整数 $t\\ge 1$ 取图 $J_{n(t)}(x)$，其中 $n(t)=w(t+1)-2$、$n(t)\\ge 3$ 且 $|X_{n(t)}|=1$。",
+      "title": "Kok 猜想 2.5(a) 中恰有一个最大度顶点的线性 Jaco 图"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093624-2467-KokJacoSingletonMaximumVertexOrders",
+  "review_scope": {
+    "boundary_cases": "The initial endpoint values are R₁=2 and R₂=3. The first shifted term is 3, and J_3 has only v₂ at maximum degree. The singleton maximum set of J_1 is outside the domain.",
+    "correspondence": {
+      "conclusion": "The singleton condition is equivalent to membership in the shifted range, and every positive index has its corresponding realizing graph.",
+      "correspondence": "Both languages and the frozen Lean file use the same graph, vertex counts, bounds and shifts. The free index t and A001950 resolve the printed w(1). The graph order supplies the numerical parameter defined in Section 1, with |X|=1 selecting the p. 6 family.",
+      "definitions": "The endpoint recursion reproduces the initial path and consecutive forward-edge construction in Section 2. The maximum set filters the finite graph by ordinary degree. A001950 uses floor(kφ²) from k=1.",
+      "hypotheses": "The finite undirected graph has order n≥3. The shifted sequence is indexed by t≥1.",
+      "reviewer": "site-review-eSPmTzD3oJh57vJbyMrvHzzbbeSric1tpLg2DSuzmLY",
+      "scope": "The target concerns Conjecture 2.5(a) and the associated realization of its order sequence. The other two maximum-set sizes and the cross-order multiplicity question in Conjecture 2.4 are separate statements.",
+      "source_statement": "Conjecture 2.5(a) in arXiv:2507.16500v1, §2.2, printed p. 5 classifies the orders n≥3 with |X|=1. The p. 6 sentence gives the accompanying p-graphical consequence."
+    },
+    "dependencies": "Kok’s Section 1 definition and Section 2 construction, Table 1 and Conjecture 2.5(a), plus OEIS A001950. The registered target imports Mathlib. The independently checked solution also imports the fixed TrureTuring JacoMaximumSet module.",
+    "domains": "Finite simple undirected linear Jaco graphs on labels 1 through n, orders n≥3 and indices t≥1. The floor takes a real argument and outputs an integer.",
+    "nonvacuity": "The family realizes 3, 5, 8, 11 and 13 at the first five positive indices. At n=4 the maximum-degree set has two vertices.",
+    "preparer": "site-publication-1847c78da95ce23347080319d20563e6ecdd63d8",
+    "reviewer": "site-review-eSPmTzD3oJh57vJbyMrvHzzbbeSric1tpLg2DSuzmLY",
+    "source_sha256": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35",
+    "target_digest": "3ea4fee545cc1ab7cf742f0d34a73ba0a262104910d3c9dc2e519e1b1bf5ea4b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok"
+    ],
+    "locator": "arXiv:2507.16500v1, Conjecture 2.5(a), §2.2, printed p. 5, with the p-graphical clause on p. 6. Construction and Table 1, pp. 2–4.",
+    "path": "README.md",
+    "prior_credit": "Johan Kok posed Conjecture 2.5(a) in 2025. TrureTuring formalized the all-order singleton criterion in JacoMaximumSet.result. The adaptation identifies its order range with A001950(t+1) minus two. Raso and Kok’s later Theorem 4.2 identifies the orders for the separate maximum-degree-value multiplicity criterion.",
+    "revision": "1847c78da95ce23347080319d20563e6ecdd63d8",
+    "sha256": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35"
+  },
+  "source_digest": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35",
+  "sources": {
+    "README.md": {
+      "sha256": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The entry at a positive index is that vertex's right endpoint. Index zero is unused. -/\ndef kokEndpointTable : ℕ → Array ℕ\n  | 0 => Array.mk [0]\n  | n + 1 =>\n    let table := kokEndpointTable n\n    let indegree := ((Finset.range (n + 1)).filter fun i =>\n      1 ≤ i ∧ n + 1 ≤ table[i]!).card\n    table.push (2 * (n + 1) - indegree)\n\ndef kokRightEndpoint (i : ℕ) : ℕ :=\n  (kokEndpointTable i).back!\n\nabbrev KokJacoVertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\n/-- The underlying simple undirected linear Jaco graph on labels 1 through n. -/\ndef kokJaco (n : ℕ) : SimpleGraph (KokJacoVertex n) where\n  Adj v w :=\n    (v.val < w.val ∧ w.val ≤ kokRightEndpoint v.val) ∨\n    (w.val < v.val ∧ v.val ≤ kokRightEndpoint w.val)\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨fun v h => h.elim\n    (fun h' => (Nat.lt_irrefl v.val) h'.1)\n    (fun h' => (Nat.lt_irrefl v.val) h'.1)⟩\n\nprivate instance (n : ℕ) : DecidableRel (kokJaco n).Adj := by\n  intro v w\n  simp only [kokJaco]\n  infer_instance\n\n/-- The labels of all vertices attaining the maximum degree within this finite graph. -/\nnoncomputable def kokMaximumVertices (n : ℕ) : Finset ℕ :=\n  (Finset.univ.filter fun v : KokJacoVertex n =>\n    (kokJaco n).degree v = (kokJaco n).maxDegree).map (Function.Embedding.subtype _)\n\n/-- The proposed order at positive index t is A001950(t+1) minus two. -/\nnoncomputable def kokShiftedUpperWythoff (t : ℕ) : ℤ :=\n  ⌊((t : ℝ) + 1) * Real.goldenRatio ^ 2⌋ - 2\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 3 ≤ n →\n    ((kokMaximumVertices n).card = 1 ↔\n      ∃ t : ℕ, 1 ≤ t ∧ (n : ℤ) = kokShiftedUpperWythoff t)) ∧\n  (∃ order : ℕ → ℕ, ∀ t : ℕ, 1 ≤ t →\n    3 ≤ order t ∧ (order t : ℤ) = kokShiftedUpperWythoff t ∧\n      (kokMaximumVertices (order t)).card = 1)",
+    "state": "preparing",
+    "target_digest": "3ea4fee545cc1ab7cf742f0d34a73ba0a262104910d3c9dc2e519e1b1bf5ea4b"
+  },
+  "target_id": "proposition"
+}
