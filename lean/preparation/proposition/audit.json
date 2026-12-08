@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dummy index 0 is excluded. R₁=2 and R₂=3 give the initial path.",
+      "clause": "forward-endpoints",
+      "conclusion": "There are i−d_i possible outgoing edges before truncation, so the endpoint is 2i−d_i.",
+      "definitions": "The table stores R_i at index i. In the recursive branch the new index is n+1.",
+      "dependencies": "Section 2 construction (a)–(c), printed pp. 2–3, and its formula for the maximal number of forward edges.",
+      "hypotheses": "The earlier entries are fixed before the new index is computed.",
+      "nonvacuity": "d_i is at most i−1, so the natural-number subtraction agrees with ordinary subtraction.",
+      "quantifiers": "At each positive index i, count all earlier positive indices j.",
+      "scope_and_credit": "Kok gives the consecutive-edge construction. The endpoint recursion encodes the same construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last label there is no larger vertex. Strict comparisons exclude loops.",
+      "clause": "finite-undirected-graph",
+      "conclusion": "The smaller index i is joined to the larger index j exactly when j≤R_i.",
+      "definitions": "The vertex type is the subtype of Finset.Icc 1 n. The adjacency formula orders each label pair in both possible directions.",
+      "dependencies": "Kok uses the underlying simple undirected graph. The endpoint table supplies its consecutive neighbors.",
+      "hypotheses": "The classification uses orders n≥3, so the initial path is present.",
+      "nonvacuity": "At n=3 the two edges are v₁v₂ and v₂v₃.",
+      "quantifiers": "Consider pairs of vertex labels in the interval 1 through n.",
+      "scope_and_credit": "This is the finite graph in Kok’s Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 only v₂ attains degree 2. At n=4 both v₂ and v₃ attain degree 2.",
+      "clause": "maximum-degree-set",
+      "conclusion": "The cardinality counts all vertices attaining the maximum degree in J_n.",
+      "definitions": "Mathlib degree and maxDegree are the finite simple graph quantities. Mapping the subtype to labels is injective.",
+      "dependencies": "Section 2, printed p. 3, defines the Δ-set and Table 1 lists it in column 5.",
+      "hypotheses": "The graph has n≥3 in both clauses that use its cardinality.",
+      "nonvacuity": "The nonempty finite vertex set has a maximum degree and an attaining vertex.",
+      "quantifiers": "Filter every vertex of J_n using the ordinary degree at that fixed order.",
+      "scope_and_credit": "This is the Jaconian set in Kok’s terminology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=1, w(2)−2=3. J_1 has a singleton maximum set and lies outside the classification.",
+      "clause": "singleton-order-classification",
+      "conclusion": "Both inclusions of the order set in the shifted range are asserted.",
+      "definitions": "The upper Wythoff term is w(k)=floor(kφ²). The target applies this formula at k=t+1 and subtracts 2 in the integers.",
+      "dependencies": "ArXiv:2507.16500v1 §2.2, printed p. 5, and OEIS A001950 with offset 1.",
+      "hypotheses": "n≥3 and t≥1 are the bounds of Conjecture 2.5(a).",
+      "nonvacuity": "Table 1 gives singleton orders 3, 5, 8, 11 and 13 at the first five retained indices.",
+      "quantifiers": "For all integers n≥3, the witness t is an integer at least 1. Naturals with the displayed bounds represent both domains exactly.",
+      "scope_and_credit": "Johan Kok proposed the classification in 2025. The text’s w(1) is read as w(t) by its free index, sequence identifier and Table 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first realization is J_3 at t=1. At p(G)=|X| the selected family would have the constant parameter 1.",
+      "clause": "indexed-order-realization",
+      "conclusion": "Every sequence term occurs as the parameter of the graph at the corresponding index.",
+      "definitions": "The realizing graphs are J_{order(t)}. The graph parameter is their order, with |X|=1 selecting the family.",
+      "dependencies": "Section 1 defines numerical p-graphical realization. The p. 6 display follows the order formulas of Conjecture 2.5.",
+      "hypotheses": "The orders retain the shift a(t)=w(t+1)−2 and are required to be at least 3.",
+      "nonvacuity": "The floor terms are all at least 5 before the subtraction, since φ²>5/2 and t+1≥2.",
+      "quantifiers": "One function supplies the orders for all positive indices t.",
+      "scope_and_credit": "The p. 6 typography is normalized to the immediate realization of Kok’s p. 5 order sequence. Its size equality is the constraint on the graph family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8e0a64c37088441fb73ee567c3a0f1386e980b35f6b3699895916e254ec34d7",
+  "repository": "lean4human/L4H-20261208-093624-2467-KokJacoSingletonMaximumVertexOrders",
+  "reviewer_operation": "site-review-eSPmTzD3oJh57vJbyMrvHzzbbeSric1tpLg2DSuzmLY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kok’s printed p. 5 statement classifies graph orders for a singleton Δ-set by w(t+1)−2 for every t≥1, with n≥3. A001950 and the free t in the printed formula fix the intended indexing. Its first terms agree with the graph data on pp. 3–4. The initial endpoints 2 and 3 give the prescribed path, and at every later i the already fixed d_i incoming edges leave i−d_i consecutive forward edges up to n. Thus the endpoint recurrence, simple graph, maximum-degree set, order domain, shift and both classification directions agree with the source. Page 6 writes the size cases in the position of p(G). Section 1 requires a numerical graph parameter, so the realized values are the p. 5 graph orders and the size equalities select the respective graph families. The target includes the corresponding full indexed realization for (a). The registration credits sole author Johan Kok and records the source conjecture at its 2025 version.",
+  "source_digest": "1027fe5c13e1d43d66640e7a4eed582d8825ffa7712a1bd4234575105f197e35",
+  "target_id": "proposition"
+}
